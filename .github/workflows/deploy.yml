@@ -1,0 +1,24 @@
+name: deploy
+on:
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: true
+      version:
+        type: string
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    steps:
+      - name: Code checkout
+        uses: actions/checkout@v7
+      - name: Deploy
+        env:
+          TARGET: ${{ inputs.target }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          ./scripts/deploy.sh "$TARGET" "ghcr.io/tgupta-kg/order-service:$VERSION"

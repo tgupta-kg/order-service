@@ -3,6 +3,7 @@ on:
   push:
   pull_request:
     branches: [main]
+    # Ideally deployment only through main but allowing through any branch to save time
 
 jobs:
   test:
@@ -71,22 +72,22 @@ jobs:
 
   deploy-staging:
     needs: [test, image]
-    runs-on: ubuntu-latest
-    environment: staging
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Deploy
-        run: |
-          ./scripts/deploy.sh staging "ghcr.io/tgupta-kg/order-service:$GITHUB_SHA"
+    uses: ./.github/workflows/deploy.yml
+    with:
+      target: staging
+      version: ${{ github.sha }}
 
   deploy-production:
     needs: [deploy-staging]
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Deploy
-        run: |
-          ./scripts/deploy.sh production "ghcr.io/tgupta-kg/order-service:$GITHUB_SHA"
+    uses: ./.github/workflows/deploy.yml
+    with:
+      target: production
+      version: ${{ github.sha }}
+
+      # No real app url
+      # - name: Smoke test
+      #   env:
+      #     APP_URL: ${{ vars.APP_URL }}
+      #   run: |
+      #     curl --fail --retry 10 --retry-delay 5 --retry-all-errors \
+      #       "$APP_URL/actuator/health"
