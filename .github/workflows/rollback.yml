@@ -1,0 +1,14 @@
+name: rollback
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Commit id of the last good version
+        required: true
+
+jobs:
+  production:
+    uses: ./.github/workflows/deploy.yml
+    with:
+      target: production
+      version: ${{ inputs.version }}
