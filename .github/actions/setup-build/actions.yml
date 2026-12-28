@@ -1,0 +1,11 @@
+name: setup-java
+description: Installs Java 21 with the Maven Cache
+runs:
+  using: composite
+  steps:
+  - name: Java Setup
+    uses: actions/setup-java@v6
+    with:
+      distribution: temurin
+      java-version: '21'
+      cache: maven

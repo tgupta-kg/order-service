@@ -12,7 +12,7 @@ jobs:
       - name: Code Checkout
         uses: actions/checkout@v7
       - name: Install Java
-        uses: actions/setup-java@v6
+        uses: ./.github/actions/setup-build
         with:
           distribution: temurin
           java-version: "21"
