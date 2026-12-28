@@ -18,3 +18,12 @@ jobs:
           cache: maven
       - name: Build and test Code
         run: ./mvnw -B verify
+      - name: Upload Test Reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: target/surefire-reports/
+      - name: Read test Reports
+        run: |
+          cd target/surefire-reports/
+          ls -altr
