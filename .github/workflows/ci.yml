@@ -39,7 +39,7 @@ jobs:
 
   image:
     needs: test
-    if: github.ref_name == 'main'
+    if: github.ref_name == 'main' || github.ref_name == 'develop'
     runs-on: ubuntu-latest
     permissions:
       contents: read
