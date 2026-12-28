@@ -68,3 +68,25 @@ jobs:
             -u "$GITHUB_ACTOR" --password-stdin
       - name: Push the Image
         run: docker push "$IMAGE:$GITHUB_SHA"
+
+  deploy-staging:
+    needs: [test, image]
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Deploy
+        run: |
+          ./scripts/deploy.sh staging "ghcr.io/tgupta-kg/order-service:$GITHUB_SHA"
+
+  deploy-production:
+    needs: [deploy-staging]
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Deploy
+        run: |
+          ./scripts/deploy.sh production "ghcr.io/tgupta-kg/order-service:$GITHUB_SHA"
